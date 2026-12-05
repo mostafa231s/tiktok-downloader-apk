@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>منزّل تيك توك وريلز فيسبوك — بدون علامة مائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f7; --surface:#ffffff; --surface2:#f1f1f2; --text:#161823; --muted:#6b6b76; --line:#e6e6e8;
+  --red:#fe2c55; --cyan:#25f4ee; --cyan-dark:#00c2c8; --black:#161823;
+  --shadow:0 10px 30px rgba(22,24,35,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f0f10; --surface:#1c1c1e; --surface2:#2a2a2c; --text:#f5f5f7; --muted:#a1a1aa; --line:#2e2e31; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+button,input{font:inherit}
+button,[role="button"]{min-height:44px}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+.hero{background:var(--black);color:#fff;border-radius:24px;padding:28px 20px 24px;position:relative;overflow:hidden}
+@media (prefers-color-scheme: dark){ .hero{background:#000;border:1px solid #222} }
+.hero::before{content:"";position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;background:var(--cyan);opacity:.18;border-radius:50%;filter:blur(10px)}
+.hero::after{content:"";position:absolute;inset:-70px auto auto -50px;width:180px;height:180px;background:var(--red);opacity:.22;border-radius:50%;filter:blur(8px)}
+.hero-inner{position:relative;z-index:1;text-align:center}
+.note-icon{width:58px;height:58px;margin:0 auto 10px;display:grid;place-items:center;background:#fff;color:#000;border-radius:16px;box-shadow:4px 4px 0 var(--cyan), -4px -4px 0 var(--red)}
+.note-icon svg{width:32px;height:32px}
+.hero-icons{display:flex;gap:14px;justify-content:center;align-items:center}
+.hero-icons .note-icon{margin:0 0 10px}
+.fb-icon{width:58px;height:58px;margin:0 0 10px;display:grid;place-items:center;background:#1877f2;color:#fff;border-radius:16px;box-shadow:4px 4px 0 rgba(255,255,255,.25)}
+.fb-icon svg{width:30px;height:30px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:6px 0 8px;font-weight:900;letter-spacing:-.02em}
+h1 span{color:var(--cyan)}
+.hero p{margin:0 auto;max-width:560px;color:#d4d4d8;font-size:16px;line-height:1.8}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:block}
+.downloader{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}
+.downloader label{font-weight:800;font-size:15px;display:block;margin-bottom:8px}
+.input-row{display:flex;gap:10px;flex-wrap:wrap}
+.url-box{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--surface2);border:2px solid transparent;border-radius:14px;padding:4px 6px 4px 12px;transition:.2s}
+.url-box:focus-within{border-color:var(--text);background:var(--surface)}
+.url-box svg{flex:0 0 auto;color:var(--muted)}
+.url-box input{flex:1;border:0;background:transparent;outline:none;color:var(--text);font-size:15px;min-height:44px;direction:ltr;text-align:left}
+.url-box input::placeholder{direction:rtl;text-align:right;color:var(--muted)}
+.btn{border:0;cursor:pointer;border-radius:14px;padding:0 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-paste{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.btn-main{background:var(--red);color:#fff;flex:1 1 180px;font-size:16px;box-shadow:0 8px 20px rgba(254,44,85,.28)}
+.btn-main:disabled{opacity:.6;cursor:not-allowed;box-shadow:none}
+.hint{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.examples{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.examples button{background:transparent;border:1px dashed var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;min-height:36px}
+.status{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7}
+.status.show{display:block}
+.status.error{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}
+.status.info{background:#ecfeff;color:#155e63;border:1px solid #a5f3fc}
+@media (prefers-color-scheme: dark){
+  .status.error{background:#2a1218;color:#fda4af;border-color:#4c1d26}
+  .status.info{background:#0c2224;color:#67e8f9;border-color:#164e55}
+}
+.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .spinner{animation:none} *{scroll-behavior:auto!important} }
+
+.result{display:none;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.result.show{display:block}
+.result-top{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:16px}
+@media(max-width:520px){ .result-top{grid-template-columns:88px 1fr} }
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--surface2);display:block}
+.author{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.author img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.author b{font-size:15px;line-height:1.2}
+.author small{color:var(--muted);display:block}
+.title{font-size:14px;line-height:1.7;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.stats span{display:inline-flex;gap:5px;align-items:center}
+.video-preview{padding:0 16px 4px}
+.video-preview video{width:100%;max-height:420px;border-radius:14px;background:#000;display:block}
+.actions{padding:16px;display:grid;gap:10px}
+.btn-hd{background:#161823;color:#fff}
+@media (prefers-color-scheme: dark){ .btn-hd{background:#fff;color:#000} }
+.btn-sd{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.btn-audio{background:#fff;color:#161823;border:2px solid #161823}
+@media (prefers-color-scheme: dark){ .btn-audio{background:transparent;color:#fff;border-color:#fff} }
+.btn small{font-weight:600;opacity:.75;font-size:12px}
+.gallery{padding:0 16px 16px}
+.gallery h3{margin:8px 0 10px;font-size:15px}
+.grid-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.grid-imgs figure{margin:0}
+.grid-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--surface2)}
+.grid-imgs .dl-row{margin-top:6px}
+.grid-dl{flex:1;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text);min-height:40px}
+.dl-row{display:flex;gap:8px}
+.dl-row .btn{flex:1}
+.btn-open{background:var(--surface2);color:var(--text);border:1px solid var(--line);text-decoration:none;flex:0 0 auto!important;padding:0 14px}
+.btn:disabled{opacity:.65;cursor:wait}
+.dl-note{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:60;display:none;flex-direction:column;padding:16px;gap:12px}
+.viewer.show{display:flex}
+.viewer img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:10px}
+.viewer .v-note{color:#e4e4e7;font-size:14px;text-align:center;line-height:1.8;margin:0}
+.viewer .v-actions{display:flex;gap:8px}
+.viewer .v-actions .btn{flex:1}
+.btn-close-v{background:#2a2a2c;color:#fff;border:1px solid #3f3f46}
+
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+@media(min-width:700px){ .features{grid-template-columns:repeat(3,1fr)} }
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.feature .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.feature h3{margin:0 0 4px;font-size:15px}
+.feature p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+.ic-red{background:#ffe4e9;color:#e11d48}.ic-cyan{background:#ccfbf1;color:#0f766e}.ic-dark{background:#e4e4e7;color:#18181b}.ic-yellow{background:#fef9c3;color:#854d0e}
+@media (prefers-color-scheme: dark){ .ic-dark{background:#27272a;color:#fafafa} }
+
+.how{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.how h2{margin:0 0 14px;font-size:20px}
+.steps{display:grid;gap:14px}
+@media(min-width:700px){ .steps{grid-template-columns:repeat(3,1fr)} }
+.step{display:flex;gap:12px}
+.num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.step b{display:block;margin-bottom:2px}
+.step p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+.faq{margin-top:22px}
+.faq h2{font-size:20px;margin:0 0 10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.8;padding:0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-icons">
+        <div class="note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.28-.02.56-.04.84-.07V9.31a6.34 6.34 0 0 0-.84-.05 6.33 6.33 0 0 0-1 12.51 6.33 6.33 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.52-.23z"/></svg>
+        </div>
+        <div class="fb-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+        </div>
+      </div>
+      <h1>نزّل تيك توك وريلز فيسبوك<br><span>بدون علامة مائية</span></h1>
+      <p>حط لينك فيديو تيك توك أو بوست الصور أو ريلز فيسبوك وهنزّلهولك بجودة HD — حتى لو صاحب الفيديو قافل التنزيل من التطبيق نفسه. وتقدر تنزّل صوت التيك توك بس كمان.</p>
+      <div class="badges">
+        <span class="badge"><i></i> بدون علامة مائية</span>
+        <span class="badge"><i></i> جودة HD</span>
+        <span class="badge"><i></i> ريلز فيسبوك</span>
+        <span class="badge"><i></i> تنزيل صور</span>
+        <span class="badge"><i></i> صوت MP3</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="downloader" aria-label="تنزيل من تيك توك">
+    <label for="urlInput">لينك تيك توك أو ريلز فيسبوك</label>
+    <div class="input-row">
+      <div class="url-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <input id="urlInput" type="url" inputmode="url" placeholder="الصق لينك تيك توك أو فيسبوك هنا…" autocomplete="off">
+      </div>
+      <button class="btn btn-paste" id="pasteBtn" type="button">📋 لصق</button>
+    </div>
+    <div style="display:flex;margin-top:12px">
+      <button class="btn btn-main" id="fetchBtn" type="button"><span class="spinner" aria-hidden="true"></span><span id="fetchBtnText">⬇️ هات الفيديو</span></button>
+    </div>
+    <p class="hint">بيشتغل مع لينكات تيك توك <span dir="ltr">/video/</span> و <span dir="ltr">/photo/</span> والمختصرة <span dir="ltr">vt.tiktok.com</span>، ومع ريلز وفيديوهات فيسبوك <span dir="ltr">facebook.com/reel</span> و <span dir="ltr">fb.watch</span> — لازم فيديو الفيسبوك يكون عام (Public)</p>
+    <div class="status" id="statusBox" role="alert"></div>
+
+    <div class="result" id="resultBox">
+      <div class="result-top">
+        <img class="cover" id="coverImg" alt="صورة غلاف الفيديو">
+        <div>
+          <div class="author">
+            <img id="avatarImg" alt="">
+            <div><b id="authorName">—</b><small id="authorUser" dir="ltr">—</small></div>
+          </div>
+          <div class="title" id="videoTitle">—</div>
+          <div class="stats">
+            <span>▶ <span id="statPlay">0</span> مشاهدة</span>
+            <span>♥ <span id="statLike">0</span></span>
+            <span>💬 <span id="statComment">0</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="video-preview" id="previewWrap" style="display:none">
+        <video id="previewVideo" controls playsinline preload="metadata"></video>
+        <p class="dl-note">تقدر تنزّل الفيديو من المشغّل نفسه كمان: شغّله ودوس علامة ⋮ واختار «تنزيل».</p>
+      </div>
+      <div class="actions" id="actionsBox"></div>
+      <div class="status" id="dlStatus" role="status"></div>
+      <p class="dl-note" id="dlNote" style="display:none">لو التنزيل المباشر ماستجابش جوه التطبيق، دوس «فتح» اللي جنب زرار التنزيل، وبعد ما الملف يفتح احفظه: الصور بالضغط المطوّل واختيار حفظ الصورة، والفيديو من علامة ⋮ واختيار تنزيل — كده بينزل في الاستوديو على طول.</p>
+      <div class="gallery" id="galleryBox" style="display:none">
+        <h3>🖼️ صور البوست — نزّل كل صورة لوحدها، أو دوس عليها عشان تكبر واحفظها بالضغط المطوّل</h3>
+        <div class="grid-imgs" id="gridImgs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="المميزات">
+    <article class="feature"><div class="ic ic-red">🎬</div><h3>فيديو بدون علامة</h3><p>الفيديو بينزل نضيف تماماً من غير لوجو تيك توك ولا اسم الحساب اللي بيتحرك.</p></article>
+    <article class="feature"><div class="ic ic-cyan">✨</div><h3>جودة HD أصلية</h3><p>بنحاول دايماً نجيب أعلى جودة متاحة — HD لتيك توك وريلز فيسبوك، مع اختيار جودة عادية أصغر لو النت بطيء.</p></article>
+    <article class="feature"><div class="ic" style="background:#dbeafe;color:#1877f2">📘</div><h3>ريلز فيسبوك</h3><p>الصق لينك أي ريلز أو فيديو فيسبوك عام ونزّله HD أو SD — من غير ما تحتاج تسجّل دخول لفيسبوك.</p></article>
+    <article class="feature"><div class="ic ic-dark">🖼️</div><h3>بوستات الصور</h3><p>لو اللينك بوست صور، هتظهرلك كل الصور وتقدر تنزّل أي صورة بجودتها الأصلية.</p></article>
+    <article class="feature"><div class="ic ic-yellow">🎵</div><h3>الصوت بس MP3</h3><p>عايز أغنية أو صوت التيك توك بس؟ نزّله ملف صوت من غير ما تنزّل الفيديو كله.</p></article>
+    <article class="feature"><div class="ic ic-dark">🔒</div><h3>بدون تسجيل دخول</h3><p>مش محتاج حساب تيك توك ولا فيسبوك ولا أي تسجيل — الصق اللينك ونزّل على طول.</p></article>
+  </section>
+
+  <section class="how">
+    <h2>إزاي تستخدمه؟</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>انسخ اللينك</b><p>افتح تيك توك أو فيسبوك، دوس مشاركة على الفيديو أو الريلز أو الصور، واختار «نسخ الرابط».</p></div></div>
+      <div class="step"><span class="num">2</span><div><b>الصقه هنا</b><p>الصق اللينك في الخانة اللي فوق ودوس «هات الفيديو» واستنى ثواني — الأداة هتتعرف على المنصة لوحدها.</p></div></div>
+      <div class="step"><span class="num">3</span><div><b>اختار ونزّل</b><p>اختار فيديو HD أو عادي أو الصوت بس أو الصور — والتنزيل هيبدأ على طول.</p></div></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>الفيديو هينزل حتى لو صاحبه قافل التنزيل؟</summary><p>أيوه. الأداة بتجيب الفيديو الأصلي من مصدره، فحتى لو زرار التنزيل مقفول جوه تيك توك، هتقدر تنزّله من هنا بدون علامة مائية.</p></details>
+    <details><summary>إيه الفرق بين HD والعادي؟</summary><p>الـ HD هي أعلى جودة متاحة للفيديو وحجمها أكبر شوية. العادي جودته أقل وحجمه أصغر، ومناسب لو النت بطيء أو المساحة قليلة.</p></details>
+    <details><summary>بوست الصور بيتنزّل إزاي؟</summary><p>الصق لينك بوست الصور وهتظهرلك كل الصور اللي فيه تحت بعض، تحت كل صورة زرار تنزيل لوحدها، وكمان هتلاقي زرار لتنزيل الصوت اللي شغال على البوست.</p></details>
+    <details><summary>دوست تنزيل ومفيش حاجة نزلت في الاستوديو؟</summary><p>بعض المتصفحات اللي جوه التطبيقات بتمنع التنزيل المباشر. جرّب بالترتيب: ١) استنى رسالة «بدأ التنزيل» وشوف مجلد التنزيلات. ٢) دوس «فتح» اللي جنب زرار التنزيل، وبعد ما الملف يفتح احفظه بالضغط المطوّل لو صورة، أو من علامة ⋮ لو فيديو. ٣) للصور: دوس على الصورة نفسها عشان تكبر، واضغط عليها مطوّلاً واختار «حفظ الصورة».</p></details>
+    <details><summary>أقدر أنزّل ريلز فيسبوك من هنا؟</summary><p>أيوه. الصق لينك الريلز أو الفيديو — facebook.com/reel أو /watch أو اللينك المختصر fb.watch — وهنزّلهولك بجودة HD أو SD على اختيارك. الشرط الوحيد إن الفيديو يكون عام (Public)؛ الفيديوهات الخاصة أو اللي للأصدقاء بس مش هتتفتح.</p></details>
+    <details><summary>هل لازم أسجّل أو أدفع؟</summary><p>لا، الأداة مجانية ومش محتاجة تسجيل ولا حساب — لا لتيك توك ولا لفيسبوك. حط اللينك ونزّل على طول.</p></details>
+  </section>
+
+  <footer>استخدم الأداة لتنزيل المحتوى اللي ليك حق تنزّله أو للاستخدام الشخصي، واحترم حقوق أصحاب الفيديوهات الأصليين.</footer>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="عرض الصورة بحجم كامل">
+  <img id="viewerImg" alt="الصورة بحجمها الكامل">
+  <p class="v-note">اضغط مطوّلاً على الصورة واختار «تنزيل الصورة / حفظ الصورة» عشان تنزل في الاستوديو على طول.</p>
+  <div class="v-actions">
+    <button class="btn btn-hd" id="viewerDl" type="button">⬇️ تنزيل</button>
+    <a class="btn btn-sd" id="viewerOpen" href="#" target="_blank" rel="noopener">فتح الأصلية</a>
+    <button class="btn btn-close-v" id="viewerClose" type="button">إغلاق</button>
+  </div>
+</div>
+
+<script>
+var urlInput = document.getElementById('urlInput');
+var fetchBtn = document.getElementById('fetchBtn');
+var fetchBtnText = document.getElementById('fetchBtnText');
+var pasteBtn = document.getElementById('pasteBtn');
+var statusBox = document.getElementById('statusBox');
+var resultBox = document.getElementById('resultBox');
+
+function showStatus(msg, type){
+  statusBox.textContent = msg;
+  statusBox.className = 'status show ' + (type || 'info');
+}
+function hideStatus(){ statusBox.className = 'status'; statusBox.textContent=''; }
+function fmt(n){
+  if(n==null) return '0';
+  n = Number(n)||0;
+  if(n>=1000000) return (n/1000000).toFixed(1).replace('.0','')+'M';
+  if(n>=1000) return (n/1000).toFixed(1).replace('.0','')+'K';
+  return String(n);
+}
+function isTikTokUrl(u){
+  return /tiktok\.com|vt\.tiktok|vm\.tiktok/i.test(u||'');
+}
+function isFacebookUrl(u){
+  return /facebook\.com|fb\.watch|fb\.com/i.test(u||'');
+}
+pasteBtn.addEventListener('click', async function(){
+  try{
+    var text = await navigator.clipboard.readText();
+    if(text){ urlInput.value = text.trim(); urlInput.focus(); hideStatus(); }
+    else showStatus('الحافظة فاضية — انسخ لينك تيك توك أو فيسبوك الأول وبعدين دوس لصق.', 'error');
+  }catch(e){
+    showStatus('المتصفح منع الوصول للحافظة. الصق اللينك يدوياً: دوس مطولاً في الخانة واختار لصق.', 'error');
+    urlInput.focus();
+  }
+});
+urlInput.addEventListener('keydown', function(e){ if(e.key==='Enter') fetchVideo(); });
+fetchBtn.addEventListener('click', fetchVideo);
+
+var dlStatus = document.getElementById('dlStatus');
+var dlNote = document.getElementById('dlNote');
+function showDlStatus(msg, type){
+  dlStatus.textContent = msg;
+  dlStatus.className = 'status show ' + (type || 'info');
+  dlNote.style.display = 'block';
+}
+function triggerSave(blob, filename){
+  var obj = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = obj; a.download = filename || 'tiktok-download';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
+}
+function canShareFiles(){
+  try{
+    if(!navigator.canShare || !navigator.share) return false;
+    var f = new File([new Blob(['x'], {type:'image/jpeg'})], 'x.jpg', {type:'image/jpeg'});
+    return navigator.canShare({files:[f]});
+  }catch(e){ return false; }
+}
+async function fetchBlob(url){
+  var res = await fetch(url, {mode:'cors'});
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  var blob = await res.blob();
+  if(!blob.size || /text\/html/.test(blob.type)) throw new Error('bad file');
+  return blob;
+}
+function isNativeApp(){
+  try{
+    if(!window.Capacitor) return false;
+    if(typeof window.Capacitor.isNativePlatform === 'function') return !!window.Capacitor.isNativePlatform();
+    return true;
+  }catch(e){ return false; }
+}
+function getFilesystemPlugin(){
+  try{
+    if(!window.Capacitor) return null;
+    if(window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) return window.Capacitor.Plugins.Filesystem;
+    if(typeof window.Capacitor.registerPlugin === 'function') return window.Capacitor.registerPlugin('Filesystem');
+  }catch(e){}
+  return null;
+}
+function blobToBase64(blob){
+  return new Promise(function(resolve, reject){
+    var reader = new FileReader();
+    reader.onerror = function(){ reject(reader.error || new Error('read failed')); };
+    reader.onload = function(){
+      var result = String(reader.result || '');
+      var comma = result.indexOf(',');
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+function getCapacitorHttp(){
+  try{
+    if(!window.Capacitor) return null;
+    if(window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) return window.Capacitor.Plugins.CapacitorHttp;
+    if(typeof window.Capacitor.registerPlugin === 'function') return window.Capacitor.registerPlugin('CapacitorHttp');
+  }catch(e){}
+  return null;
+}
+async function fetchFileBase64(url){
+  // Native HTTP bypasses the webview CORS limits that block Facebook CDN files; fall back to fetch.
+  var Http = getCapacitorHttp();
+  if(Http && typeof Http.get === 'function'){
+    try{
+      var res = await Http.get({url: url, responseType: 'blob'});
+      if(res && res.status < 400 && typeof res.data === 'string' && res.data.length > 100) return res.data;
+    }catch(e){ /* fall through to fetch */ }
+  }
+  var blob = await fetchBlob(url);
+  return await blobToBase64(blob);
+}
+async function downloadNative(url, filename){
+  var Filesystem = getFilesystemPlugin();
+  if(!Filesystem || typeof Filesystem.writeFile !== 'function') throw new Error('Filesystem plugin unavailable');
+  try{
+    if(typeof Filesystem.checkPermissions === 'function'){
+      var perm = await Filesystem.checkPermissions();
+      if(perm && perm.publicStorage !== 'granted' && typeof Filesystem.requestPermissions === 'function'){
+        await Filesystem.requestPermissions();
+      }
+    } else if(typeof Filesystem.requestPermissions === 'function'){
+      await Filesystem.requestPermissions();
+    }
+  }catch(e){ /* permissions are best-effort; writeFile will surface a real failure */ }
+  var base64 = await fetchFileBase64(url);
+  var directory = 'EXTERNAL_STORAGE';
+  try{
+    if(Filesystem.Directory && Filesystem.Directory.ExternalStorage) directory = Filesystem.Directory.ExternalStorage;
+    else if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Filesystem.Directory) directory = window.Capacitor.Plugins.Filesystem.Directory.ExternalStorage || directory;
+  }catch(e){}
+  // Directory.ExternalStorage + Download/<filename> -> public Downloads folder, indexed by gallery for media
+  await Filesystem.writeFile({
+    path: 'Download/' + filename,
+    data: base64,
+    directory: directory,
+    recursive: true
+  });
+}
+async function downloadFile(url, filename, btn){
+  if(btn && btn.dataset.busy) return;
+  var orig = btn ? btn.innerHTML : '';
+  if(btn){ btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = '⏳ بيجهّز الملف…'; }
+  showDlStatus('بنجيب الملف… استنى لحد ما يجهز والتنزيل هيبدأ على طول.', 'info');
+  if(isNativeApp()){
+    try{
+      if(btn) btn.textContent = '⏳ بيحفظ في الاستوديو…';
+      await downloadNative(url, filename);
+      showDlStatus('✅ تم الحفظ في الاستوديو — «' + filename + '» اتحفظ في مجلد التنزيلات (Download) وهيظهر في الاستوديو على طول.', 'info');
+      if(dlNote) dlNote.style.display = 'none';
+    }catch(e){
+      showDlStatus('❌ مقدرناش نحفظ «' + filename + '» في الاستوديو. اتأكد إن التطبيق واخد إذن التخزين وإن فيه مساحة فاضية، وجرّب تاني.', 'error');
+    }finally{
+      if(btn){ delete btn.dataset.busy; btn.disabled = false; btn.innerHTML = orig; }
+    }
+    return;
+  }
+  try{
+    var blob = await fetchBlob(url);
+    triggerSave(blob, filename);
+    showDlStatus('بدأ تنزيل «' + filename + '» — هتلاقيه في مجلد التنزيلات وهيظهر في الاستوديو. لو مظهرش، استخدم زرار «فتح» اللي جنب زرار التنزيل واحفظ الملف يدوياً.', 'info');
+  }catch(e){
+    showDlStatus('التنزيل المباشر متمش. دوس زرار «فتح» اللي جنب الزرار، وبعد ما الملف يفتح احفظه: للصور اضغط مطوّلاً واختار حفظ الصورة، وللفيديو من علامة ⋮ اختار تنزيل.', 'error');
+  }finally{
+    if(btn){ delete btn.dataset.busy; btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+async function shareFile(url, filename, btn){
+  if(btn && btn.dataset.busy) return;
+  var orig = btn ? btn.innerHTML : '';
+  if(btn){ btn.dataset.busy = '1'; btn.disabled = true; }
+  try{
+    var blob = await fetchBlob(url);
+    var file = new File([blob], filename, {type: blob.type || 'application/octet-stream'});
+    await navigator.share({files:[file]});
+  }catch(e){
+    if(!e || e.name !== 'AbortError') showDlStatus('المشاركة متمتش — جرّب زرار التنزيل أو زرار «فتح».', 'error');
+  }finally{
+    if(btn){ delete btn.dataset.busy; btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+function makeOpenLink(url){
+  var a = document.createElement('a');
+  a.className = 'btn btn-open';
+  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = 'فتح';
+  a.setAttribute('aria-label', 'فتح الملف لحفظه يدوياً');
+  return a;
+}
+function makeBtn(label, sub, cls, url, filename){
+  var row = document.createElement('div');
+  row.className = 'dl-row';
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn ' + cls;
+  b.appendChild(document.createTextNode(label));
+  if(sub){
+    var s = document.createElement('small');
+    s.textContent = sub;
+    b.appendChild(document.createTextNode(' '));
+    b.appendChild(s);
+  }
+  b.addEventListener('click', function(){ downloadFile(url, filename, b); });
+  row.appendChild(b);
+  if(!isNativeApp()){
+    if(canShareFiles()){
+      var sh = document.createElement('button');
+      sh.type = 'button'; sh.className = 'btn btn-open';
+      sh.textContent = '📤';
+      sh.setAttribute('aria-label', 'حفظ الملف عن طريق المشاركة');
+      sh.addEventListener('click', function(){ shareFile(url, filename, sh); });
+      row.appendChild(sh);
+    }
+    row.appendChild(makeOpenLink(url));
+  }
+  return row;
+}
+
+var viewer = document.getElementById('viewer');
+var viewerImg = document.getElementById('viewerImg');
+var viewerDl = document.getElementById('viewerDl');
+var viewerOpen = document.getElementById('viewerOpen');
+var viewerData = {url:'', filename:''};
+function openViewer(url, filename){
+  viewerData = {url:url, filename:filename};
+  viewerImg.src = url;
+  viewerOpen.href = url;
+  viewer.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeViewer(){
+  viewer.classList.remove('show');
+  viewerImg.removeAttribute('src');
+  document.body.style.overflow = '';
+}
+document.getElementById('viewerClose').addEventListener('click', closeViewer);
+viewer.addEventListener('click', function(e){ if(e.target === viewer) closeViewer(); });
+viewerDl.addEventListener('click', function(){
+  downloadFile(viewerData.url, viewerData.filename, viewerDl).then(function(){ if(!isNativeApp()) closeViewer(); else setTimeout(closeViewer, 600); });
+});
+if(isNativeApp()){
+  if(viewerOpen) viewerOpen.style.display = 'none';
+  var vNote = document.querySelector('.viewer .v-note');
+  if(vNote) vNote.textContent = 'دوس «تنزيل» تحت عشان الصورة تتحفظ في الاستوديو على طول.';
+  if(dlNote) dlNote.textContent = 'في نسخة التطبيق، زرار التنزيل بيحفظ الملف في الاستوديو على طول — الفيديو والصوت والصور بيروحوا مجلد التنزيلات (Download).';
+}
+
+function facebookId(url){
+  var m = String(url||'').match(/(?:reel|reels|videos|watch|share)[^\d]{0,12}(\d{5,})/) || String(url||'').match(/(\d{10,})/);
+  return m ? m[1] : String(Date.now());
+}
+async function fetchFacebook(url){
+  var enc = encodeURIComponent(url);
+  var mirrors = [
+    'https://api.siputzx.my.id/api/d/facebook?url=',
+    'https://api.vreden.my.id/api/facebook?url='
+  ];
+  for(var i=0;i<mirrors.length;i++){
+    try{
+      var res = await fetch(mirrors[i] + enc);
+      if(!res.ok) continue;
+      var json = await res.json();
+      if(json && json.status && json.data && json.data.downloads && json.data.downloads.length){
+        var hd = '', sd = '';
+        json.data.downloads.forEach(function(dl){
+          if(!dl || !dl.url) return;
+          if(/hd|720|1080/i.test(dl.quality || '')){ if(!hd) hd = dl.url; }
+          else if(!sd) sd = dl.url;
+        });
+        if(hd || sd){
+          return {
+            id: facebookId(url),
+            title: (json.data.title && json.data.title !== 'Facebook Video') ? json.data.title : 'ريلز فيسبوك — جاهز للتنزيل',
+            thumbnail: json.data.thumbnail || '',
+            duration: json.data.duration || '',
+            hd: hd, sd: sd
+          };
+        }
+      }
+    }catch(e){ /* try the next mirror */ }
+  }
+  var res2 = await fetch('https://www.savereelsfast.com/api/public/extract?url=' + enc);
+  if(!res2.ok) throw new Error('HTTP ' + res2.status);
+  var j2 = await res2.json();
+  if(!j2 || !j2.success || !j2.data || !j2.data.video_url) throw new Error('no data');
+  return {
+    id: j2.data.id || facebookId(url),
+    title: j2.data.caption || j2.data.title || 'ريلز فيسبوك — جاهز للتنزيل',
+    thumbnail: j2.data.thumbnail || '',
+    duration: j2.data.duration ? (Math.round(j2.data.duration) + ' ثانية') : '',
+    hd: '', sd: j2.data.video_url
+  };
+}
+
+async function fetchVideo(){
+  var url = (urlInput.value||'').trim();
+  if(!url){ showStatus('حط لينك تيك توك أو فيسبوك الأول في الخانة اللي فوق.', 'error'); urlInput.focus(); return; }
+  var isFb = isFacebookUrl(url);
+  if(!isFb && !isTikTokUrl(url)){ showStatus('اللينك ده مش لينك تيك توك ولا فيسبوك. اتأكد إنك ناسخ لينك فيديو أو ريلز أو بوست صور من TikTok أو Facebook.', 'error'); return; }
+
+  fetchBtn.disabled = true;
+  fetchBtn.classList.add('loading');
+  fetchBtnText.textContent = 'بنجيب الفيديو…';
+  resultBox.classList.remove('show');
+  showStatus(isFb ? 'بنتواصل مع فيسبوك وبنجيب الريلز…' : 'بنتواصل مع تيك توك وبنجيب الفيديو بدون علامة مائية…', 'info');
+
+  try{
+    if(isFb){
+      var fb = await fetchFacebook(url);
+      renderFacebookResult(fb);
+    } else {
+      var api = 'https://www.tikwm.com/api/?url=' + encodeURIComponent(url) + '&hd=1';
+      var res = await fetch(api);
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      var json = await res.json();
+      if(!json || json.code !== 0 || !json.data) throw new Error((json && json.msg) || 'no data');
+      renderResult(json.data);
+    }
+    hideStatus();
+  }catch(err){
+    if(isFb){
+      showStatus('معرفناش نجيب ريلز الفيسبوك ده. اتأكد إن اللينك صح وإن الفيديو عام (Public) مش خاص أو للأصدقاء بس، وجرّب تاني بعد ثواني. لو اللينك مختصر fb.watch، افتحه مرة في فيسبوك وانسخ اللينك الطويل.', 'error');
+    } else {
+      showStatus('معرفناش نجيب الفيديو ده. جرّب تاني بعد ثواني، واتأكد إن اللينك صح وإن الفيديو مش خاص (Private). لو اللينك مختصر، افتحه مرة في تيك توك وانسخ اللينك الطويل.', 'error');
+    }
+  }finally{
+    fetchBtn.disabled = false;
+    fetchBtn.classList.remove('loading');
+    fetchBtnText.textContent = '⬇️ هات الفيديو';
+  }
+}
+
+function renderFacebookResult(fb){
+  var coverEl = document.getElementById('coverImg');
+  coverEl.src = fb.thumbnail || '';
+  coverEl.style.display = fb.thumbnail ? '' : 'none';
+  var avatar = document.getElementById('avatarImg');
+  avatar.removeAttribute('src');
+  avatar.style.display = 'none';
+  document.getElementById('authorName').textContent = 'ريلز فيسبوك';
+  document.getElementById('authorUser').textContent = fb.duration ? ('المدة ' + fb.duration) : 'Facebook';
+  document.getElementById('videoTitle').textContent = fb.title || 'ريلز فيسبوك';
+  document.querySelector('.stats').style.display = 'none';
+
+  var previewWrap = document.getElementById('previewWrap');
+  var previewVideo = document.getElementById('previewVideo');
+  var playUrl = fb.sd || fb.hd || '';
+  previewVideo.onerror = function(){ previewWrap.style.display = 'none'; };
+  if(playUrl){
+    previewVideo.src = playUrl;
+    if(fb.thumbnail) previewVideo.poster = fb.thumbnail;
+    previewWrap.style.display = 'block';
+  } else {
+    previewVideo.removeAttribute('src'); previewVideo.load();
+    previewWrap.style.display = 'none';
+  }
+
+  var actions = document.getElementById('actionsBox');
+  actions.innerHTML = '';
+  var baseName = 'facebook-' + (fb.id || 'reel');
+  if(fb.hd) actions.appendChild(makeBtn('⬇️ تنزيل ريلز HD', 'أعلى جودة', 'btn-hd', fb.hd, baseName + '-hd.mp4'));
+  if(fb.sd && fb.sd !== fb.hd) actions.appendChild(makeBtn('⬇️ تنزيل ريلز — جودة عادية', 'حجم أصغر', 'btn-sd', fb.sd, baseName + '.mp4'));
+  if(actions.children.length === 0){
+    actions.innerHTML = '<p style="margin:0;color:var(--muted);font-size:14px;text-align:center">ملقيناش ملفات قابلة للتنزيل في اللينك ده.</p>';
+  }
+
+  document.getElementById('galleryBox').style.display = 'none';
+  document.getElementById('gridImgs').innerHTML = '';
+
+  resultBox.classList.add('show');
+  resultBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function renderResult(d){
+  var author = d.author || {};
+  document.getElementById('coverImg').style.display = '';
+  document.getElementById('avatarImg').style.display = '';
+  document.querySelector('.stats').style.display = '';
+  document.getElementById('coverImg').src = d.cover || d.origin_cover || '';
+  document.getElementById('avatarImg').src = author.avatar || '';
+  document.getElementById('authorName').textContent = author.nickname || '—';
+  document.getElementById('authorUser').textContent = author.unique_id ? '@'+author.unique_id : '—';
+  document.getElementById('videoTitle').textContent = d.title || 'بدون عنوان';
+  document.getElementById('statPlay').textContent = fmt(d.play_count);
+  document.getElementById('statLike').textContent = fmt(d.digg_count);
+  document.getElementById('statComment').textContent = fmt(d.comment_count);
+
+  var previewWrap = document.getElementById('previewWrap');
+  var previewVideo = document.getElementById('previewVideo');
+  var playUrl = d.hdplay || d.play || d.wmplay || '';
+  if(playUrl && !(d.images && d.images.length)){
+    previewVideo.src = playUrl;
+    if(d.cover) previewVideo.poster = d.cover;
+    previewWrap.style.display = 'block';
+  } else {
+    previewVideo.removeAttribute('src'); previewVideo.load();
+    previewWrap.style.display = 'none';
+  }
+
+  var actions = document.getElementById('actionsBox');
+  actions.innerHTML = '';
+  var baseName = 'tiktok-' + (d.id || 'video');
+
+  if(d.images && d.images.length){
+    if(d.play || d.hdplay){
+      // slideshow video version sometimes exists
+    }
+  } else {
+    if(d.hdplay) actions.appendChild(makeBtn('⬇️ تنزيل فيديو HD — بدون علامة مائية', 'أعلى جودة', 'btn-hd', d.hdplay, baseName+'-hd.mp4'));
+    if(d.play && d.play !== d.hdplay) actions.appendChild(makeBtn('⬇️ تنزيل فيديو — بدون علامة مائية', 'جودة عادية • حجم أصغر', 'btn-sd', d.play, baseName+'.mp4'));
+    if(!d.hdplay && !d.play && d.wmplay) actions.appendChild(makeBtn('⬇️ تنزيل الفيديو', '', 'btn-hd', d.wmplay, baseName+'.mp4'));
+  }
+  if(d.music){
+    actions.appendChild(makeBtn('🎵 تنزيل الصوت بس MP3', d.music_info && d.music_info.title ? d.music_info.title : 'الصوت الأصلي', 'btn-audio', d.music, baseName+'-audio.mp3'));
+  }
+  if(actions.children.length===0){
+    actions.innerHTML = '<p style="margin:0;color:var(--muted);font-size:14px;text-align:center">ملقيناش ملفات قابلة للتنزيل في اللينك ده.</p>';
+  }
+
+  var galleryBox = document.getElementById('galleryBox');
+  var grid = document.getElementById('gridImgs');
+  grid.innerHTML = '';
+  if(d.images && d.images.length){
+    galleryBox.style.display = 'block';
+    d.images.forEach(function(src, i){
+      var fname = baseName+'-photo-'+(i+1)+'.jpg';
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = src; img.alt = 'صورة '+(i+1)+' من بوست التيك توك'; img.loading='lazy';
+      img.style.cursor = 'zoom-in';
+      img.title = 'دوس على الصورة عشان تكبرها وتحفظها';
+      img.addEventListener('click', function(){ openViewer(src, fname); });
+      var row = document.createElement('div');
+      row.className = 'dl-row';
+      var db = document.createElement('button');
+      db.type = 'button'; db.className = 'grid-dl';
+      db.textContent = '⬇️ تنزيل الصورة '+(i+1);
+      db.addEventListener('click', function(){ downloadFile(src, fname, db); });
+      row.appendChild(db);
+      if(!isNativeApp()){
+        if(canShareFiles()){
+          var sh = document.createElement('button');
+          sh.type = 'button'; sh.className = 'btn btn-open';
+          sh.textContent = '📤';
+          sh.setAttribute('aria-label', 'حفظ الصورة عن طريق المشاركة');
+          sh.addEventListener('click', function(){ shareFile(src, fname, sh); });
+          row.appendChild(sh);
+        }
+        row.appendChild(makeOpenLink(src));
+      }
+      fig.appendChild(img); fig.appendChild(row);
+      grid.appendChild(fig);
+    });
+  } else {
+    galleryBox.style.display = 'none';
+  }
+
+  resultBox.classList.add('show');
+  resultBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
